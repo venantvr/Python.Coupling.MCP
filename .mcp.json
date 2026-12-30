@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "store-coupling-ro": {
+      "command": "./.venv/bin/python",
+      "args": [
+        "mcp_coupling_ro.py"
+      ]
+    }
+  }
+}

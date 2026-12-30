@@ -1,0 +1,17 @@
+# Architecture contract of the store: who may import what.
+# This is the source of truth, reviewed by the teams. The code only applies it.
+
+contexts = ["sales", "payment", "shipping"]
+
+# The only door from one context into another.
+public_door = "contracts"
+
+# Technical libraries forbidden inside domain/.
+forbidden_in_domain = ["sqlalchemy", "requests", "httpx", "psycopg", "pika"]
+
+# layer = [layers of the same context it may import]
+[layers]
+domain = []
+contracts = []
+application = ["domain", "contracts"]
+infra = ["domain", "application", "contracts"]
